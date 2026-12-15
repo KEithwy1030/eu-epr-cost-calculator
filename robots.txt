@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eu-epr-cost-calculator.vercel.app/sitemap.xml
