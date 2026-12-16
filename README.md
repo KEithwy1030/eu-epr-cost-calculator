@@ -1,3 +1,3 @@
 # EU EPR Cost Calculator
 
-Neutral EU packaging EPR cost guide. Live: https://eu-epr-cost-calculator.vercel.app/
+Neutral EU packaging EPR cost guide. Live: https://eu-epr-cost-calculator-azure.vercel.app/

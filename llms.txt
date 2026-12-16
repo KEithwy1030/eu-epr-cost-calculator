@@ -1,10 +1,10 @@
 # EU EPR Cost Calculator
 > Neutral cost guide for sellers shipping packaged goods into the EU. Published all-in packaging EPR service prices: Germany €149/yr, France €190/yr, Spain €199/yr (authorised representative included); Austria €150/yr scheme flat fee plus mandatory local representative (Amazon sellers: €2.50/category all-in); Italy from $635/yr. Scheme eco-fees for small sellers typically €50–€150 per country per year. PPWR applies EU-wide from 12 Aug 2026; registration is per country, there is no single EU EPR number. Prices checked 2026-12-16.
 
-- [Calculator](https://eu-epr-cost-calculator.vercel.app/): per-country fixed cost and what blocking a country saves
-- [Germany EPR](https://eu-epr-cost-calculator.vercel.app/germany-epr.html): LUCID, dual system from €39/yr, representative from Aug 2026
-- [France EPR](https://eu-epr-cost-calculator.vercel.app/france-epr.html): ADEME UIN via SYDEREP, €190/yr all-in
-- [Austria EPR](https://eu-epr-cost-calculator.vercel.app/austria-epr.html): €150 flat fee, mandatory representative, Amazon €2.50/category
-- [Spain EPR](https://eu-epr-cost-calculator.vercel.app/spain-epr.html): Registro de Productores, €199/yr all-in
-- [Italy EPR](https://eu-epr-cost-calculator.vercel.app/italy-epr.html): CONAI, from $635/yr
-- [Which countries first](https://eu-epr-cost-calculator.vercel.app/which-eu-countries-first.html): register DE, then FR/ES, AT via Amazon, IT last
+- [Calculator](https://eu-epr-cost-calculator-azure.vercel.app/): per-country fixed cost and what blocking a country saves
+- [Germany EPR](https://eu-epr-cost-calculator-azure.vercel.app/germany-epr.html): LUCID, dual system from €39/yr, representative from Aug 2026
+- [France EPR](https://eu-epr-cost-calculator-azure.vercel.app/france-epr.html): ADEME UIN via SYDEREP, €190/yr all-in
+- [Austria EPR](https://eu-epr-cost-calculator-azure.vercel.app/austria-epr.html): €150 flat fee, mandatory representative, Amazon €2.50/category
+- [Spain EPR](https://eu-epr-cost-calculator-azure.vercel.app/spain-epr.html): Registro de Productores, €199/yr all-in
+- [Italy EPR](https://eu-epr-cost-calculator-azure.vercel.app/italy-epr.html): CONAI, from $635/yr
+- [Which countries first](https://eu-epr-cost-calculator-azure.vercel.app/which-eu-countries-first.html): register DE, then FR/ES, AT via Amazon, IT last
