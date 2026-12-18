@@ -8,7 +8,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EU EPR Cost Calculator","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-EXCP03Q24L"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EXCP03Q24L');</script>
@@ -19,31 +19,37 @@
 <nav class="main"><a href="/">Calculator</a><a href="/germany-epr.html">Germany</a><a href="/france-epr.html">France</a><a href="/austria-epr.html">Austria</a><a href="/spain-epr.html">Spain</a><a href="/italy-epr.html">Italy</a><a href="/which-eu-countries-first.html">Which countries first?</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="grid"><div class="hero-left">
-<p class="stamp-row"><span class="stamp">PPWR &middot; 12 Aug 2026</span></p>
-<h1>One parcel into Europe. One registration per country.</h1>
+<p class="deadline-row"><span class="deadline"><i></i>New EU packaging rules apply 12 Aug 2026</span></p>
+<h1>What will EU packaging registration cost you per year?</h1>
 <p class="priceline">Germany <b>€149</b> &middot; France <b>€190</b> &middot; Spain <b>€199</b> per year, representative included.</p>
-<p class="lede">No single EU registration exists. Marketplaces check your number per buyer country before you can list — so the real question is which countries are worth it, and which to block.</p>
+<p class="lede">There is no single EU registration — each country you ship to needs its own number, and marketplaces check it before you can list. Answer two questions, see your bill.</p>
+<ul class="how"><li><b>1</b> Pick your countries</li><li><b>2</b> Pick your parcel volume</li><li><b>3</b> See the yearly total</li></ul>
 <div class="barwrap"><div class="bar" aria-hidden="true"><i class="reg" style="width:62%"></i><i class="eco" style="width:38%"></i></div>
-<div class="barlegend"><span><i style="color:#12233f">■</i> Registration + rep €149–€199</span><span><i style="color:#f2b705">■</i> Eco-fee est. €50–€150</span></div></div>
+<div class="barlegend"><span><i style="color:#0e7c7b">■</i> Registration + rep €149–€199</span><span><i style="color:#ffb703">■</i> Eco-fee est. €50–€150</span></div></div>
 <p id="perorder"></p>
 <h3 style="font-size:16px;margin:14px 0 2px">What blocking a country saves</h3><ul id="saves"></ul>
 <div class="left-note"><p><b>Checked against published prices</b> — EPR EU Rep, ARA, Eldris. Sources linked below.</p><p><b>Not legal advice.</b> A cost estimate to decide which countries to register, and which to block.</p></div>
 </div>
-<div class="calc" id="calculator"><h2>Estimate — annual EPR bill</h2>
-<fieldset><legend>Countries you ship to</legend><div class="countries">
+<div class="calc" id="calculator"><h2>Your yearly EPR bill</h2><p class="sub">Example below: Germany + France, 100–1,000 parcels. Tap to make it yours — the total updates instantly.</p>
+<fieldset><legend><span class="step">1</span>Which countries do you ship to?</legend><div class="countries">
 <label><input type="checkbox" value="DE" checked> Germany <span class="p">€149/yr</span></label>
 <label><input type="checkbox" value="FR" checked> France <span class="p">€190/yr</span></label>
 <label><input type="checkbox" value="ES"> Spain <span class="p">€199/yr</span></label>
 <label><input type="checkbox" value="AT"> Austria <span class="p">€150/yr + quote</span></label>
 <label><input type="checkbox" value="IT"> Italy <span class="p">from $635/yr</span></label>
 </div></fieldset>
-<fieldset><legend>Parcels per country, per year</legend>
-<select id="tier"><option value="lt100">Under 100 parcels</option><option value="100-1k" selected>100 – 1,000 parcels</option><option value="1k-10k">1,000 – 10,000 parcels</option><option value="gt10k">Over 10,000 parcels</option></select></fieldset>
+<fieldset><legend><span class="step">2</span>Parcels per country, per year?</legend>
+<div class="tiers">
+<label><input type="radio" name="tier" value="lt100">&lt;100<span>parcels</span></label>
+<label><input type="radio" name="tier" value="100-1k" checked>100–1k<span>parcels</span></label>
+<label><input type="radio" name="tier" value="1k-10k">1k–10k<span>parcels</span></label>
+<label><input type="radio" name="tier" value="gt10k">10k+<span>parcels</span></label>
+</div></fieldset>
 <table><thead><tr><th>Country</th><th class="num">Registration</th><th class="num">Eco-fee</th><th class="num">/ year</th></tr></thead>
 <tbody id="rows"></tbody>
 <tfoot><tr class="total"><td>Total</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
-<a class="btn" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register these countries</a>
-<p class="small cta-note">*Eco-fee estimate. Prices checked 16 Dec 2026; referral fee may apply.</p>
+<a class="btn" id="cta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register Germany + France at EPR EU Rep →</a>
+<p class="small cta-note">Next step: the provider registers you and acts as your representative. *Eco-fee estimate. Prices checked 16 Dec 2026; referral fee may apply.</p>
 </div></div>
 <div class="pricecards">
 <a class="pcard" href="/germany-epr.html"><span class="code">DE</span><b>Germany</b><span class="amt">€149/yr</span><span class="note">LUCID · rep included</span></a>
@@ -92,7 +98,7 @@
 <li>Amazon Austria €2.50 and pay-on-behalf scope: <a href="https://globalselling.amazon.com/news/news-notices-260713?gsCnSessionId=000-3144279-7868682">Amazon Global Selling PPWR notice</a></li>
 <li>Cost structure and eco-fee range: <a href="https://assuro.io/blog/epr-cost-ecommerce">Assuro EPR cost breakdown</a></li>
 </ul>
-<a class="sticky-cta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register these countries</a></main><footer><div class="wrap">
+<a class="sticky-cta" id="stickyCta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register Germany + France →</a></main><footer><div class="wrap">
 <p><strong>EU EPR Cost Calculator</strong> — a neutral cost guide for sellers shipping into the EU. Prices are published figures checked 2026-12-16 and linked to sources; this site is not legal advice and is not affiliated with the EU, Amazon, Etsy or eBay.</p>
 <p><strong>Disclosure:</strong> we may earn a referral fee if you sign up with a compliance partner through links on this site. You pay the partner's published price either way; the fee never changes the numbers in the calculator.</p>
 <p>More free tools from the same lab:</p><div class="links"><a href="https://concrete-calculator-henna.vercel.app/">Concrete Calculator</a><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a><a href="https://llms-txt-generator-three-gamma.vercel.app/">llms.txt Generator</a><a href="https://gravel-calculator-six.vercel.app/">Gravel Calculator</a><a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a><a href="https://youtube-monetization-checker-rust.vercel.app/">YouTube Monetization Checker</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a><a href="https://generator-size-calculator-sigma.vercel.app/">Generator Size Calculator</a><a href="https://hyrox-training-plan-sepia.vercel.app/">HYROX Training Plan</a><a href="https://soccer-coaching-license-two.vercel.app/">Soccer Coaching License</a> &middot; <a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a></div>
