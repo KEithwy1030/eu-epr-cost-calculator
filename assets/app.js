@@ -52,19 +52,19 @@ function calculate(){
     document.getElementById("bdNote").textContent = bn.join(" · ");
   }
   const notes = [];
-  if(picked.includes("IT")) notes.push("Italy adds a $635/yr service fee in USD, not included in the € total above.");
-  if(picked.includes("AT")) notes.push("Austria total excludes the representative fee — quoted separately.");
+  if(picked.includes("IT")) notes.push("Italy: +$635/yr USD, outside the € total.");
+  if(picked.includes("AT")) notes.push("Austria: representative fee excluded, quoted separately.");
   document.getElementById("totalNote").textContent = notes.join(" ");
   const perOrder = picked.length ? total/(tier.orders*picked.length) : 0;
   document.getElementById("perorder").textContent = picked.length
-    ? `At this volume that is about €${perOrder.toFixed(2)} of EPR fixed cost per parcel, before the representative quote for Austria and Italy's USD service fee.`
+    ? `≈ €${perOrder.toFixed(2)} fixed cost per parcel at this volume.`
     : "";
   const saves = document.getElementById("saves"); saves.innerHTML = "";
   for(const code of picked){
     const c = COUNTRIES[code];
     const sub = (c.service||0) + (c.ecoBase?ecoFee(tier.kg):0);
     const li = document.createElement("li");
-    li.innerHTML = `Blocking <strong>${c.name}</strong> saves <span class="save">${eur(sub)}/yr</span>${c.service===null?" plus the $635 service fee":""}${code==="AT"?" plus the representative fee":""} — and loses every ${c.name} order.`;
+    li.innerHTML = `<strong>${c.name}</strong>: save <span class="save">${eur(sub)}/yr</span>${c.service===null?" + $635 fee":""}${code==="AT"?" + rep fee":""} — lose every ${c.name} order.`;
     saves.appendChild(li);
   }
   const names = picked.map(c=>COUNTRIES[c].name);
