@@ -104,3 +104,35 @@ ol.steps li{margin-bottom:8px}
 }
 
 .sticky-cta.show{transform:none}
+
+/* 2026-12-18 interaction fixes */
+.btn.disabled,.sticky-cta.disabled{background:#9db4ba;pointer-events:none;cursor:not-allowed}
+.total-note{margin:6px 0 0;text-align:right;font-weight:600;color:#8a5a00}
+.total-note:empty{display:none}
+.pricefold{margin:26px 0 6px}
+.pricefold summary{cursor:pointer;font-weight:800;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:13px 16px;list-style:none}
+.pricefold summary::-webkit-details-marker{display:none}
+.pricefold summary::after{content:" +";color:var(--signal)}
+.pricefold[open] summary::after{content:" −"}
+.pricefold .pricecards{margin-top:14px}
+@media(max-width:860px){
+ header.top{padding:10px 0}
+ header.top .wrap{flex-wrap:nowrap;gap:10px}
+ .brand{font-size:15px;white-space:nowrap}
+ .brand img{width:24px;height:24px}
+ nav.main{flex-wrap:nowrap;overflow-x:auto;gap:13px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav.main::-webkit-scrollbar{display:none}
+ nav.main a{white-space:nowrap;font-size:13px}
+ .hero{padding-top:18px}
+ .deadline{font-size:12px;padding:4px 11px}
+ h1{font-size:24px;line-height:1.15}
+ .calc h2{font-size:19px}
+ .sticky-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:13px 16px}
+ .sticky-total{font-size:19px;font-weight:800;white-space:nowrap}
+ #stickyLabel{font-size:14.5px;text-align:right}
+ body{padding-bottom:76px}
+}
+@media(max-width:560px){
+ .countries label .p{display:block;font-size:12px}
+ .countries label{flex-wrap:wrap}
+}
