@@ -21,7 +21,7 @@
 <section class="hero"><div class="grid"><div class="hero-left">
 <p class="deadline-row"><span class="deadline"><i></i>New EU packaging rules apply 12 Aug 2026</span></p>
 <h1>What will EU packaging registration cost you per year?</h1>
-<p class="lede">There is no single EU registration — each country you ship to needs its own number, and marketplaces check it before you can list. Answer two questions, see your bill.</p>
+<p class="lede">No single EU registration: one number per country you ship to. Marketplaces check it before you can list.</p>
 <figure class="mapwrap">
 <svg class="eumap" viewBox="40 0 405 390" role="group" aria-label="Map of Germany, France, Spain, Austria and Italy. Tap a country to add or remove it from the calculator.">
 <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="rgba(255,255,255,.14)"/></pattern></defs>
@@ -35,13 +35,13 @@
 <g class="land" data-code="AT" tabindex="0" role="button" aria-pressed="false" aria-label="Austria, 150 euros per year plus representative quote"><path d="M300 188 L356 182 L372 202 L350 222 L306 218 L292 202 Z"/><text x="331" y="201" class="mname sm">Austria</text><text x="331" y="218" class="mprice sm">€150+quote</text></g>
 <g class="land" data-code="IT" tabindex="0" role="button" aria-pressed="false" aria-label="Italy, from 635 US dollars per year"><path d="M262 224 L306 220 L338 262 L366 330 L344 344 L306 282 L268 252 Z"/><path d="M344 344 L386 330 L396 350 L356 366 Z"/><text x="322" y="286" class="mname sm">Italy</text><text x="322" y="304" class="mprice sm">from $635</text></g>
 </svg>
-<figcaption>Tap a country on the map — it joins the calculator. Gold = in your bill.</figcaption>
+<figcaption>Tap a country to add it. Gold = in your bill.</figcaption>
 </figure>
 <p id="perorder"></p>
 <h3 style="font-size:16px;margin:14px 0 2px">What blocking a country saves</h3><ul id="saves"></ul>
-<div class="left-note"><p><b>Checked against published prices</b> — EPR EU Rep, ARA, Eldris. Sources linked below.</p><p><b>Not legal advice.</b> A cost estimate to decide which countries to register, and which to block.</p></div>
+<div class="left-note"><p>Published prices, checked 16 Dec 2026. <a href="#sources">Sources</a>. Not legal advice.</p></div>
 </div>
-<div class="calc" id="calculator"><h2>Your yearly EPR bill</h2><p class="sub">Example below: Germany + France, 100–1,000 parcels. Tap to make it yours — the total updates instantly.</p>
+<div class="calc" id="calculator"><h2>Your yearly EPR bill</h2><p class="sub">Example: Germany + France, 100–1,000 parcels. Tap to change. Registration price includes the representative (DE/FR/ES); eco-fee* is estimated from parcel volume.</p>
 <fieldset><legend><span class="step">1</span>Which countries do you ship to?</legend><div class="countries">
 <label><input type="checkbox" value="DE" checked> Germany <span class="p">€149/yr</span></label>
 <label><input type="checkbox" value="FR" checked> France <span class="p">€190/yr</span></label>
@@ -58,55 +58,47 @@
 </div></fieldset>
 <table><thead><tr><th>Country</th><th class="num">Registration</th><th class="num">Eco-fee</th><th class="num">/ year</th></tr></thead>
 <tbody id="rows"></tbody>
-<tfoot><tr class="total"><td>Total</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
+<tfoot><tr class="total"><td>Estimated total</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
 <p class="small total-note" id="totalNote"></p>
 <div class="breakdown" id="breakdown"><div class="bd-head"><span>Where the money goes</span><span id="bdTotal"></span></div>
 <div class="bd-bar" role="img" aria-label="Fee breakdown bar"><i class="bd-reg" id="bdReg"></i><i class="bd-eco" id="bdEco"></i></div>
 <div class="bd-legend"><span><i class="sw reg"></i>Registration + representative <b id="bdRegAmt"></b></span><span><i class="sw eco"></i>Eco-fee estimate <b id="bdEcoAmt"></b></span></div>
 <p class="small bd-note" id="bdNote"></p></div>
 <a class="btn" id="cta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register Germany + France at EPR EU Rep →</a>
-<p class="small cta-note">Next step: you confirm your countries again on the provider's site, then they register you and act as your representative. *Eco-fee estimate. Prices checked 16 Dec 2026; referral fee may apply.</p>
+<p class="small cta-note">You confirm countries on the provider's site. Eco-fee is an estimate. Referral fee may apply.</p>
 </div></div>
-<details class="pricefold"><summary>Country price guides — Germany, France, Spain, Austria, Italy</summary><div class="pricecards">
-<a class="pcard" href="/germany-epr.html"><span class="code">DE</span><b>Germany</b><span class="amt">€149/yr</span><span class="note">LUCID · rep included</span></a>
-<a class="pcard" href="/france-epr.html"><span class="code">FR</span><b>France</b><span class="amt">€190/yr</span><span class="note">SYDEREP · rep included</span></a>
-<a class="pcard" href="/spain-epr.html"><span class="code">ES</span><b>Spain</b><span class="amt">€199/yr</span><span class="note">MITECO · rep included</span></a>
-<a class="pcard" href="/austria-epr.html"><span class="code">AT</span><b>Austria</b><span class="amt">€150/yr</span><span class="note">EDM · + representative quote</span></a>
-<a class="pcard" href="/italy-epr.html"><span class="code">IT</span><b>Italy</b><span class="amt">from $635/yr</span><span class="note">CONAI · via provider</span></a>
-</div></details></section>
+</section>
 
-<h2>The five countries, in plain numbers</h2>
-<table><thead><tr><th>Country</th><th>Register where</th><th>Representative?</th><th class="num">Published service price</th><th>Marketplace gap</th></tr></thead><tbody>
-<tr><td><a href="/germany-epr.html">Germany</a></td><td>LUCID (ZSVR)</td><td>Yes, from 12 Aug 2026 for foreign distance sellers</td><td class="num">€149/yr incl. rep</td><td>No Amazon pay-on-behalf; no number = delisted</td></tr>
-<tr><td><a href="/france-epr.html">France</a></td><td>SYDEREP / ADEME (UIN)</td><td>Yes</td><td class="num">€190/yr incl. rep</td><td>Amazon pays eco-fees (€25/category) but you still need your own UIN</td></tr>
-<tr><td><a href="/austria-epr.html">Austria</a></td><td>EDM register</td><td>Yes, local + notarised authorisation</td><td class="num">€150/yr scheme flat fee + rep</td><td>Amazon all-in €2.50/category — the only full-service country</td></tr>
-<tr><td><a href="/spain-epr.html">Spain</a></td><td>Registro de Productores (MITECO)</td><td>Yes</td><td class="num">€199/yr incl. rep</td><td>Amazon pays eco-fees (€25/category) but you still need your own number</td></tr>
-<tr><td><a href="/italy-epr.html">Italy</a></td><td>CONAI consortium</td><td>Via service provider</td><td class="num">from $635/yr</td><td>Amazon pay-on-behalf only; registration still yours</td></tr>
+<h2>Five countries, plain numbers</h2>
+<table><thead><tr><th>Country</th><th>Register where</th><th>Representative?</th><th>Marketplace gap</th></tr></thead><tbody>
+<tr><td><a href="/germany-epr.html">Germany</a></td><td>LUCID (ZSVR)</td><td>Yes, from 12 Aug 2026 for foreign distance sellers</td><td>No Amazon pay-on-behalf; no number = delisted</td></tr>
+<tr><td><a href="/france-epr.html">France</a></td><td>SYDEREP / ADEME (UIN)</td><td>Yes</td><td>Amazon pays eco-fees (€25/category) but you still need your own UIN</td></tr>
+<tr><td><a href="/austria-epr.html">Austria</a></td><td>EDM register</td><td>Yes, local + notarised authorisation</td><td>Amazon all-in €2.50/category — the only full-service country</td></tr>
+<tr><td><a href="/spain-epr.html">Spain</a></td><td>Registro de Productores (MITECO)</td><td>Yes</td><td>Amazon pays eco-fees (€25/category) but you still need your own number</td></tr>
+<tr><td><a href="/italy-epr.html">Italy</a></td><td>CONAI consortium</td><td>Via service provider</td><td>Amazon pay-on-behalf only; registration still yours</td></tr>
 </tbody></table>
 
 <h2>Why sellers get caught out</h2>
 <div class="grid2">
-<div class="card"><h3>It is per country, not per EU</h3><p>The Packaging and Packaging Waste Regulation (PPWR, Regulation (EU) 2025/40) applies in all 27 member states from 12 August 2026, but registration stays national: LUCID in Germany, SYDEREP in France, EDM in Austria. Ship to five countries, register five times.</p></div>
-<div class="card"><h3>The marketplace enforces it first</h3><p>PPWR Article 45(4) makes platforms collect your registration number for the buyer's country before listing. Amazon and eBay hide listings without numbers; Etsy already collects German, French and Spanish numbers. Government fines come after — up to €200,000 in Germany, up to €8,400 plus a sales ban in Austria.</p></div>
-<div class="card"><h3>Amazon only solves Austria</h3><p>Amazon's €2.50-per-category service in Austria covers registration, representative and reporting. In France, Spain, Italy and Belgium its €25-per-category "pay on behalf" only pays eco-fees — your registration number and representative are still your problem. Germany has no pay-on-behalf at all.</p></div>
-<div class="card"><h3>Small EU sellers just got relief — adopted 17 December 2026</h3><p>The suspension is now law-bound: Parliament adopted it and the Council gave its final green light on 17 December 2026. EU-based producers who place less than 1 tonne of packaging on another member state's market in a calendar year no longer have to appoint an authorised representative in that country, until 1 January 2032 (or until comprehensive EPR rules arrive under the planned Circular Economy Act). Member states may also exempt micro-enterprises above that threshold. Three limits matter: registration and eco-fees in each country still apply — only the representative duty is suspended; sellers based outside the EU are not covered and still need a representative; and the law enters into force three days after publication in the EU Official Journal, expected in the coming days. Source: Council of the EU press release, 17 December 2026.</p></div>
-<div class="card"><h3>GPSR is a second, separate bill</h3><p>Packaging EPR is not the only EU duty non-EU sellers get quoted for. The General Product Safety Regulation (GPSR) also requires an EU-based responsible person for products sold to EU consumers — but unlike EPR, one responsible person covers the whole EU, not one per country. Providers often bundle the two into one large quote, so price them separately: EPR per country (above), GPSR responsible person once. And check what drives the quote: EPR eco-fees follow packaging weight and material, not how many SKUs you list, so a quote that scales with catalogue size deserves a second look.</p></div>
+
+<div class="card"><h3>The marketplace enforces it first</h3><p>Platforms must collect your number for the buyer's country before listing (PPWR Art. 45(4)). No number, no listing. Fines follow: up to €200,000 in Germany; €8,400 plus a sales ban in Austria.</p></div>
+
+<div class="card"><h3>EU-based, under 1 tonne?</h3><p>From the 17 Dec 2026 adoption, EU sellers under 1t packaging/country/yr need no representative there (to 2032). Registration + eco-fees still apply; non-EU sellers not covered.</p></div>
+<div class="card"><h3>GPSR is separate</h3><p>One EU responsible person covers all countries. Price it apart from EPR; eco-fees follow packaging weight, not SKU count.</p></div>
 </div>
 
-<h2>Register everywhere, or block the expensive countries?</h2>
-<p>That depends on orders per country against a fixed cost that does not care about your volume. Austria at €150 plus a representative fee needs a lot of Austrian orders to justify itself; Germany at €149 all-in usually pays for itself fast because the market is big. We worked through the order of operations in <a href="/which-eu-countries-first.html">which EU countries to register for EPR first</a>.</p>
+<h2>Register, or block?</h2>
+<p>The cost is fixed; your orders per country are not. Germany at €149 all-in usually pays for itself. Austria at €150 plus a representative fee needs real Austrian volume. <a href="/which-eu-countries-first.html">Which countries first →</a></p>
+<p>Prices here are the lowest published all-in figures we could verify. To hand over the paperwork: <a href="https://epreurep.com/kaimomedia" rel="sponsored noopener">EPR EU Rep</a>.</p>
 
-<h2>Getting registered without overpaying</h2>
-<p>Published all-in prices for packaging EPR run from €149/yr (Germany, representative included) to €1,000+/yr per country at premium providers. The calculator uses the lowest published all-in prices we could verify, and every country page links its sources. If you would rather hand the paperwork to a provider, <a href="https://epreurep.com/kaimomedia" rel="sponsored noopener">EPR EU Rep can handle registration and representation</a> — read the disclosure in the footer first.</p>
-
-<h2>Cost guides sellers ask for most</h2>
+<h2>Cost guides</h2>
 <ul>
-<li><a href="/epr-authorized-representative-cost.html">EPR authorized representative cost</a> — included in the €149–€199/yr all-in prices for Germany, France and Spain; quoted separately in Austria, where the €150 scheme fee is only half the bill.</li>
-<li><a href="/amazon-epr-registration-number.html">Amazon EPR registration number</a> — Amazon's €25/category pay-on-behalf pays eco-fees only in France, Spain and Italy; your own registration number is still required. Austria (€2.50/category) is the one exception.</li>
-<li><a href="/epr-eco-fees.html">EPR eco-fees explained</a> — the €50–€150/yr small sellers typically pay per country on top of registration, and what actually drives the amount.</li>
+<li><a href="/epr-authorized-representative-cost.html">EPR authorized representative cost</a></li>
+<li><a href="/amazon-epr-registration-number.html">Amazon EPR registration number</a></li>
+<li><a href="/epr-eco-fees.html">EPR eco-fees explained</a></li>
 </ul>
 
-<h2>Sources</h2>
+<h2 id="sources">Sources</h2>
 <ul class="small">
 <li>PPWR scope, dates and representative duty: <a href="https://shippeu.com/resources/blog/ppwr-epr">ShippEU PPWR EPR guide</a>; <a href="https://www.epreurep.com/answers/authorised-representative-every-eu-country/">EPR EU Rep country table</a></li>
 <li>Published service prices DE/FR/ES: <a href="https://www.epreurep.com/pricing/">EPR EU Rep pricing</a>; Italy: <a href="https://epr.eldris.ai/epr-registration/">Eldris</a></li>
@@ -115,8 +107,8 @@
 <li>Cost structure and eco-fee range: <a href="https://assuro.io/blog/epr-cost-ecommerce">Assuro EPR cost breakdown</a></li>
 </ul>
 <a class="sticky-cta" id="stickyCta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener"><span class="sticky-total" id="stickyTotal">€539/yr</span><span id="stickyLabel">Register Germany + France →</span></a></main><footer><div class="wrap">
-<p><strong>EU EPR Cost Calculator</strong> — a neutral cost guide for sellers shipping into the EU. Prices are published figures checked 2026-12-16 and linked to sources; this site is not legal advice and is not affiliated with the EU, Amazon, Etsy or eBay.</p>
-<p><strong>Disclosure:</strong> we may earn a referral fee if you sign up with a compliance partner through links on this site. You pay the partner's published price either way; the fee never changes the numbers in the calculator.</p>
-<p>More free tools from the same lab:</p><div class="links"><a href="https://concrete-calculator-henna.vercel.app/">Concrete Calculator</a><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a><a href="https://llms-txt-generator-three-gamma.vercel.app/">llms.txt Generator</a><a href="https://gravel-calculator-six.vercel.app/">Gravel Calculator</a><a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a><a href="https://youtube-monetization-checker-rust.vercel.app/">YouTube Monetization Checker</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a><a href="https://generator-size-calculator-sigma.vercel.app/">Generator Size Calculator</a><a href="https://hyrox-training-plan-sepia.vercel.app/">HYROX Training Plan</a><a href="https://soccer-coaching-license-two.vercel.app/">Soccer Coaching License</a> &middot; <a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a></div>
+<p><strong>EU EPR Cost Calculator.</strong> Not affiliated with the EU, Amazon, Etsy or eBay.</p>
+<p><strong>Disclosure:</strong> links may earn us a referral fee. You pay the provider's published price either way.</p>
+<p>Seller fee calculators:</p><div class="links"><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a><a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a><a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a></div>
 <p><a href="/privacy.html">Privacy</a> · Contact: hugo@kaimomedia.com</p>
-</div><p><a href="https://auditlab.site/">GeoSeen AI Visibility Audit</a> — check whether ChatGPT and Perplexity mention your brand.</p></footer><script src="/assets/app.js"></script></body></html>
+</div></footer><script src="/assets/app.js"></script></body></html>
