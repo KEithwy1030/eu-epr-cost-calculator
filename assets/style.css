@@ -136,3 +136,29 @@ ol.steps li{margin-bottom:8px}
  .countries label .p{display:block;font-size:12px}
  .countries label{flex-wrap:wrap}
 }
+
+/* 2026-12-18 visual assets: interactive map + fee breakdown */
+.mapwrap{margin:20px 0 4px}
+.eumap{width:100%;height:auto;display:block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px}
+.eumap .ctx path{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.16);stroke-width:1.5}
+.eumap .land{cursor:pointer;outline:none}
+.eumap .land path{fill:rgba(14,124,123,.28);stroke:#7fd1cf;stroke-width:2;stroke-linejoin:round;transition:fill .18s,stroke .18s}
+.eumap .land:hover path,.eumap .land:focus-visible path{fill:rgba(14,124,123,.55)}
+.eumap .land.on path{fill:#ffb703;stroke:#ffd25e}
+.eumap text{text-anchor:middle;pointer-events:none;font-family:Archivo,sans-serif}
+.eumap .mname{fill:#fff;font-size:17px;font-weight:800}
+.eumap .mprice{fill:#d7e7eb;font-size:14px;font-weight:700}
+.eumap .mname.sm{font-size:14px}.eumap .mprice.sm{font-size:12px}
+.eumap .land.on .mname{fill:#3a2a00}.eumap .land.on .mprice{fill:#5c4500}
+.mapwrap figcaption{font-size:13px;color:#b9d2d9;margin-top:8px}
+.breakdown{margin:16px 0 2px;background:#f4f8f8;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.bd-head{display:flex;justify-content:space-between;font-weight:800;font-size:14.5px;color:var(--deep);margin-bottom:9px}
+.bd-bar{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#e2ebec}
+.bd-bar i{display:block;height:100%;transition:width .35s ease}
+.bd-reg{background:var(--teal)}.bd-eco{background:var(--signal)}
+.bd-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:9px}
+.bd-legend b{color:var(--ink)}
+.bd-legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bd-legend .sw.reg{background:var(--teal)}.bd-legend .sw.eco{background:var(--signal)}
+.bd-note{margin:6px 0 0}.bd-note:empty{display:none}
+@media(max-width:860px){.mapwrap{order:6}.lede{order:7}.left-note{order:8}}
