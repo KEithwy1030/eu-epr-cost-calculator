@@ -162,3 +162,14 @@ ol.steps li{margin-bottom:8px}
 .bd-legend .sw.reg{background:var(--teal)}.bd-legend .sw.eco{background:var(--signal)}
 .bd-note{margin:6px 0 0}.bd-note:empty{display:none}
 @media(max-width:860px){.mapwrap{order:6}.lede{order:7}.left-note{order:8}}
+
+.eumap .leader{stroke:#7fd1cf;stroke-width:1.5;stroke-dasharray:3 3}
+.eumap .dot{fill:#7fd1cf}
+.eumap text.ext{paint-order:stroke;stroke:#062a33;stroke-width:4px;stroke-linejoin:round}
+.eumap .land.on text.ext.mname{fill:#fff}.eumap .land.on text.ext.mprice{fill:#d7e7eb}
+
+.eumap .insetbox{fill:rgba(6,42,51,.88);stroke:#7fd1cf;stroke-width:1.5}
+.eumap .insetland{fill:rgba(14,124,123,.45);stroke:#7fd1cf;stroke-width:1.6;stroke-linejoin:round}
+.eumap .land[data-code="AT"]>path,.eumap .land[data-code="IT"]>path{stroke-width:2.6}
+.eumap .leader{stroke:#ffd25e;stroke-width:2}
+.eumap .dot{fill:#ffd25e}
