@@ -1,11 +1,11 @@
 // EU EPR cost calculator. Every price below is a published figure with a source
 // named on the page (checked 2026-12-16). Eco-fee is an estimate range midpoint.
 const COUNTRIES = {
-  DE:{name:"Germany",service:149,serviceNote:"EPR EU Rep published price, rep included",rep:0,repNote:"included",ecoBase:true,page:"germany-epr.html"},
-  FR:{name:"France",service:190,serviceNote:"EPR EU Rep published price, rep included",rep:0,repNote:"included",ecoBase:true,page:"france-epr.html"},
-  ES:{name:"Spain",service:199,serviceNote:"EPR EU Rep published price, rep included",rep:0,repNote:"included",ecoBase:true,page:"spain-epr.html"},
-  AT:{name:"Austria",service:150,serviceNote:"ARA flat fee excl. VAT",rep:null,repNote:"local representative mandatory, quoted separately (market €235–€1,000+/yr); Amazon sellers can use Amazon's €2.50/category all-in service",ecoBase:false,page:"austria-epr.html"},
-  IT:{name:"Italy",service:null,serviceNote:"published from $635/yr (Eldris, USD) — shown separately, not in the € total",rep:0,repNote:"included in that service",ecoBase:true,page:"italy-epr.html"}
+  DE:{name:"Germany",service:149,serviceNote:"rep included",rep:0,repNote:"included",ecoBase:true,page:"germany-epr.html"},
+  FR:{name:"France",service:190,serviceNote:"rep included",rep:0,repNote:"included",ecoBase:true,page:"france-epr.html"},
+  ES:{name:"Spain",service:199,serviceNote:"rep included",rep:0,repNote:"included",ecoBase:true,page:"spain-epr.html"},
+  AT:{name:"Austria",service:150,serviceNote:"ARA flat fee",rep:null,repNote:"quoted separately; Amazon all-in €2.50/category",ecoBase:false,page:"austria-epr.html"},
+  IT:{name:"Italy",service:null,serviceNote:"USD, outside € total",rep:0,repNote:"included",ecoBase:true,page:"italy-epr.html"}
 };
 // orders tier -> estimated packaging kg per country per year (assumes ~0.2 kg packaging per parcel, stated on page)
 const TIERS = {"lt100":{orders:50,kg:10},"100-1k":{orders:500,kg:100},"1k-10k":{orders:5000,kg:1000},"gt10k":{orders:20000,kg:4000}};
@@ -25,13 +25,13 @@ function calculate(){
     const sub = (c.service||0) + eco;
     total += sub;
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td><a href="${c.page}">${c.name}</a><br><span class="small">${c.serviceNote}. Representative: ${c.repNote}.</span></td>
+    tr.innerHTML = `<td><a href="${c.page}">${c.name}</a><br><span class="small">${c.serviceNote}</span></td>
       <td class="num">${c.service===null?"$635*":eur(c.service)}</td>
-      <td class="num">${c.ecoBase?eur(eco)+" est.":"in flat fee"}</td>
+      <td class="num">${c.ecoBase?eur(eco)+"*":"in flat fee"}</td>
       <td class="num">${eur(sub)}${c.service===null?" + $635":""}</td>`;
     rows.appendChild(tr);
   }
-  document.getElementById("total").textContent = eur(total) + " / year";
+  document.getElementById("total").textContent = eur(total) + "/yr";
   const perOrder = picked.length ? total/(tier.orders*picked.length) : 0;
   document.getElementById("perorder").textContent = picked.length
     ? `At this volume that is about €${perOrder.toFixed(2)} of EPR fixed cost per parcel, before the representative quote for Austria and Italy's USD service fee.`
