@@ -14,7 +14,8 @@ function ecoFee(kg){ if(kg<=20)return 50; if(kg<=200)return 100; if(kg<=2000)ret
 const eur = n => "€" + n.toLocaleString("en-US");
 
 function calculate(){
-  const tier = TIERS[document.getElementById("tier").value];
+  const tierVal = document.querySelector("input[name=tier]:checked").value;
+  const tier = TIERS[tierVal];
   const picked = [...document.querySelectorAll(".countries input:checked")].map(i=>i.value);
   const rows = document.getElementById("rows"); rows.innerHTML = "";
   let total = 0;
@@ -44,11 +45,20 @@ function calculate(){
     li.innerHTML = `Blocking <strong>${c.name}</strong> saves <span class="save">${eur(sub)}/yr</span>${c.service===null?" plus the $635 service fee":""}${code==="AT"?" plus the representative fee":""} — and loses every ${c.name} order.`;
     saves.appendChild(li);
   }
-  if(window.gtag) gtag("event","calculate",{countries:picked.join(","),tier:document.getElementById("tier").value,total_eur:total});
+  const names = picked.map(c=>COUNTRIES[c].name);
+  const label = names.length ? `Register ${names.join(" + ")} at EPR EU Rep \u2192` : "Pick a country above first";
+  const cta = document.getElementById("cta"); if(cta) cta.textContent = label;
+  const sticky = document.getElementById("stickyCta"); if(sticky) sticky.textContent = names.length ? `Register ${names.join(" + ")} \u2192` : "Pick a country above";
+  if(window.gtag) gtag("event","calculate",{countries:picked.join(","),tier:tierVal,total_eur:total});
 }
 document.addEventListener("DOMContentLoaded",()=>{
-  document.querySelectorAll(".countries input,#tier").forEach(el=>el.addEventListener("change",calculate));
+  document.querySelectorAll(".countries input,input[name=tier]").forEach(el=>el.addEventListener("change",calculate));
   calculate();
+  const stickyEl=document.getElementById("stickyCta"), mainBtn=document.getElementById("cta");
+  if(stickyEl&&mainBtn&&"IntersectionObserver" in window){
+    let seen=false;
+    new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)seen=true;stickyEl.classList.toggle("show",seen&&!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(mainBtn);
+  }
   document.querySelectorAll("a[href^='http']").forEach(a=>a.addEventListener("click",()=>{
     if(window.gtag) gtag("event","outbound_click",{link_url:a.href});
   }));
