@@ -33,6 +33,24 @@ function calculate(){
     rows.appendChild(tr);
   }
   document.getElementById("total").textContent = eur(total) + "/yr";
+  // visual sync: map highlight + fee breakdown bar
+  document.querySelectorAll(".eumap .land").forEach(g=>{
+    const on = picked.includes(g.dataset.code);
+    g.classList.toggle("on", on); g.setAttribute("aria-pressed", on);
+  });
+  let regSum=0, ecoSum=0;
+  for(const code of picked){ const c=COUNTRIES[code]; regSum += c.service||0; ecoSum += c.ecoBase?ecoFee(tier.kg):0; }
+  const bd=document.getElementById("breakdown");
+  if(bd){ bd.style.display = picked.length? "block":"none";
+    const denom = Math.max(regSum+ecoSum,1);
+    document.getElementById("bdReg").style.width = (regSum/denom*100)+"%";
+    document.getElementById("bdEco").style.width = (ecoSum/denom*100)+"%";
+    document.getElementById("bdRegAmt").textContent = eur(regSum)+" ("+Math.round(regSum/denom*100)+"%)";
+    document.getElementById("bdEcoAmt").textContent = eur(ecoSum)+" ("+Math.round(ecoSum/denom*100)+"%)";
+    document.getElementById("bdTotal").textContent = eur(total)+"/yr";
+    const bn=[]; if(picked.includes("IT"))bn.push("Italy $635/yr USD not in bar"); if(picked.includes("AT"))bn.push("Austria rep fee quoted separately, not in bar");
+    document.getElementById("bdNote").textContent = bn.join(" · ");
+  }
   const notes = [];
   if(picked.includes("IT")) notes.push("Italy adds a $635/yr service fee in USD, not included in the € total above.");
   if(picked.includes("AT")) notes.push("Austria total excludes the representative fee — quoted separately.");
@@ -64,6 +82,11 @@ function calculate(){
 }
 document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".countries input,input[name=tier]").forEach(el=>el.addEventListener("change",calculate));
+  document.querySelectorAll(".eumap .land").forEach(g=>{
+    const toggle=()=>{ const box=document.querySelector(`.countries input[value="${g.dataset.code}"]`); if(box){ box.checked=!box.checked; calculate(); } };
+    g.addEventListener("click",toggle);
+    g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+  });
   calculate();
   const stickyEl=document.getElementById("stickyCta"); if(stickyEl) stickyEl.classList.add("show");
   document.querySelectorAll("a[href^='http']").forEach(a=>a.addEventListener("click",()=>{
