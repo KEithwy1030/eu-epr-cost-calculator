@@ -18,29 +18,40 @@
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon-32.png" alt="" width="30" height="30">EU EPR Cost Calculator</a>
 <nav class="main"><a href="/">Calculator</a><a href="/germany-epr.html">Germany</a><a href="/france-epr.html">France</a><a href="/austria-epr.html">Austria</a><a href="/spain-epr.html">Spain</a><a href="/italy-epr.html">Italy</a><a href="/which-eu-countries-first.html">Which countries first?</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="grid"><div>
-<h1>EU packaging EPR costs €149–€199/yr per country — the real bill, country by country</h1>
-<p class="answer"><strong>Short answer:</strong> budget <strong>€149/yr for Germany, €190/yr for France and €199/yr for Spain</strong> (published all-in prices, authorised representative included), €150/yr plus a representative quote for Austria, and from $635/yr for Italy — plus a scheme eco-fee of typically €50–€150 per country per year at small volumes. There is no single EU registration: every country you ship to wants its own EPR registration, its own scheme fee and, in most cases, a local authorised representative.</p>
-<p class="lede">One parcel into Austria makes you a "producer" there. Marketplaces now check your registration numbers before they let you sell, so the real question is not whether to register — it is which countries are worth registering in, and which to block. Run your numbers:</p>
-<p><span class="stamp">PPWR applies EU-wide from 12 Aug 2026</span></p>
-</div>
-<div class="calc" id="calculator"><h2>EPR cost calculator</h2>
-<fieldset><legend>1. Countries you ship to</legend><div class="countries">
-<label><input type="checkbox" value="DE" checked> Germany</label>
-<label><input type="checkbox" value="FR" checked> France</label>
-<label><input type="checkbox" value="AT"> Austria</label>
-<label><input type="checkbox" value="ES"> Spain</label>
-<label><input type="checkbox" value="IT"> Italy</label>
-</div></fieldset>
-<fieldset><legend>2. Parcels per country, per year</legend>
-<select id="tier"><option value="lt100">Under 100 parcels</option><option value="100-1k" selected>100 – 1,000 parcels</option><option value="1k-10k">1,000 – 10,000 parcels</option><option value="gt10k">Over 10,000 parcels</option></select></fieldset>
-<table><thead><tr><th>Country</th><th class="num">Registration + representative</th><th class="num">Scheme eco-fee</th><th class="num">Per year</th></tr></thead>
-<tbody id="rows"></tbody>
-<tfoot><tr class="total"><td>Total fixed EPR cost</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
+<section class="hero"><div class="grid"><div class="hero-left">
+<p class="stamp-row"><span class="stamp">PPWR &middot; 12 Aug 2026</span></p>
+<h1>One parcel into Europe. One registration per country.</h1>
+<p class="priceline">Germany <b>€149</b> &middot; France <b>€190</b> &middot; Spain <b>€199</b> per year, representative included.</p>
+<p class="lede">No single EU registration exists. Marketplaces check your number per buyer country before you can list — so the real question is which countries are worth it, and which to block.</p>
+<div class="barwrap"><div class="bar" aria-hidden="true"><i class="reg" style="width:62%"></i><i class="eco" style="width:38%"></i></div>
+<div class="barlegend"><span><i style="color:#12233f">■</i> Registration + rep €149–€199</span><span><i style="color:#f2b705">■</i> Eco-fee est. €50–€150</span></div></div>
 <p id="perorder"></p>
-<h3>What blocking a country saves</h3><ul id="saves"></ul>
-<p class="small">Assumptions, stated plainly: ~0.2 kg of packaging per parcel; eco-fee estimated inside the €50–€150/yr range small sellers typically pay per country. Service prices are published figures (sources below), checked 2026-12-16. Austria's representative and Italy's USD service fee are shown separately because no single published all-in € price exists — we would rather show a gap than invent a number.</p>
-</div></div></section>
+<h3 style="font-size:16px;margin:14px 0 2px">What blocking a country saves</h3><ul id="saves"></ul>
+<div class="left-note"><p><b>Checked against published prices</b> — EPR EU Rep, ARA, Eldris. Sources linked below.</p><p><b>Not legal advice.</b> A cost estimate to decide which countries to register, and which to block.</p></div>
+</div>
+<div class="calc" id="calculator"><h2>Estimate — annual EPR bill</h2>
+<fieldset><legend>Countries you ship to</legend><div class="countries">
+<label><input type="checkbox" value="DE" checked> Germany <span class="p">€149/yr</span></label>
+<label><input type="checkbox" value="FR" checked> France <span class="p">€190/yr</span></label>
+<label><input type="checkbox" value="ES"> Spain <span class="p">€199/yr</span></label>
+<label><input type="checkbox" value="AT"> Austria <span class="p">€150/yr + quote</span></label>
+<label><input type="checkbox" value="IT"> Italy <span class="p">from $635/yr</span></label>
+</div></fieldset>
+<fieldset><legend>Parcels per country, per year</legend>
+<select id="tier"><option value="lt100">Under 100 parcels</option><option value="100-1k" selected>100 – 1,000 parcels</option><option value="1k-10k">1,000 – 10,000 parcels</option><option value="gt10k">Over 10,000 parcels</option></select></fieldset>
+<table><thead><tr><th>Country</th><th class="num">Registration</th><th class="num">Eco-fee</th><th class="num">/ year</th></tr></thead>
+<tbody id="rows"></tbody>
+<tfoot><tr class="total"><td>Total</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
+<a class="btn" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register these countries</a>
+<p class="small cta-note">*Eco-fee estimate. Prices checked 16 Dec 2026; referral fee may apply.</p>
+</div></div>
+<div class="pricecards">
+<a class="pcard" href="/germany-epr.html"><span class="code">DE</span><b>Germany</b><span class="amt">€149/yr</span><span class="note">LUCID · rep included</span></a>
+<a class="pcard" href="/france-epr.html"><span class="code">FR</span><b>France</b><span class="amt">€190/yr</span><span class="note">SYDEREP · rep included</span></a>
+<a class="pcard" href="/spain-epr.html"><span class="code">ES</span><b>Spain</b><span class="amt">€199/yr</span><span class="note">MITECO · rep included</span></a>
+<a class="pcard" href="/austria-epr.html"><span class="code">AT</span><b>Austria</b><span class="amt">€150/yr</span><span class="note">EDM · + representative quote</span></a>
+<a class="pcard" href="/italy-epr.html"><span class="code">IT</span><b>Italy</b><span class="amt">from $635/yr</span><span class="note">CONAI · via provider</span></a>
+</div></section>
 
 <h2>The five countries, in plain numbers</h2>
 <table><thead><tr><th>Country</th><th>Register where</th><th>Representative?</th><th class="num">Published service price</th><th>Marketplace gap</th></tr></thead><tbody>
@@ -81,7 +92,7 @@
 <li>Amazon Austria €2.50 and pay-on-behalf scope: <a href="https://globalselling.amazon.com/news/news-notices-260713?gsCnSessionId=000-3144279-7868682">Amazon Global Selling PPWR notice</a></li>
 <li>Cost structure and eco-fee range: <a href="https://assuro.io/blog/epr-cost-ecommerce">Assuro EPR cost breakdown</a></li>
 </ul>
-</main><footer><div class="wrap">
+<a class="sticky-cta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register these countries</a></main><footer><div class="wrap">
 <p><strong>EU EPR Cost Calculator</strong> — a neutral cost guide for sellers shipping into the EU. Prices are published figures checked 2026-12-16 and linked to sources; this site is not legal advice and is not affiliated with the EU, Amazon, Etsy or eBay.</p>
 <p><strong>Disclosure:</strong> we may earn a referral fee if you sign up with a compliance partner through links on this site. You pay the partner's published price either way; the fee never changes the numbers in the calculator.</p>
 <p>More free tools from the same lab:</p><div class="links"><a href="https://concrete-calculator-henna.vercel.app/">Concrete Calculator</a><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a><a href="https://llms-txt-generator-three-gamma.vercel.app/">llms.txt Generator</a><a href="https://gravel-calculator-six.vercel.app/">Gravel Calculator</a><a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a><a href="https://youtube-monetization-checker-rust.vercel.app/">YouTube Monetization Checker</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a><a href="https://generator-size-calculator-sigma.vercel.app/">Generator Size Calculator</a><a href="https://hyrox-training-plan-sepia.vercel.app/">HYROX Training Plan</a><a href="https://soccer-coaching-license-two.vercel.app/">Soccer Coaching License</a> &middot; <a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a></div>
