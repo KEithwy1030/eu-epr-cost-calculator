@@ -22,8 +22,21 @@
 <p class="deadline-row"><span class="deadline"><i></i>New EU packaging rules apply 12 Aug 2026</span></p>
 <h1>What will EU packaging registration cost you per year?</h1>
 <p class="lede">There is no single EU registration — each country you ship to needs its own number, and marketplaces check it before you can list. Answer two questions, see your bill.</p>
-<div class="barwrap"><div class="bar" aria-hidden="true"><i class="reg" style="width:62%"></i><i class="eco" style="width:38%"></i></div>
-<div class="barlegend"><span><i style="color:#0e7c7b">■</i> Registration + rep €149–€199</span><span><i style="color:#ffb703">■</i> Eco-fee est. €50–€150</span></div></div>
+<figure class="mapwrap">
+<svg class="eumap" viewBox="40 0 405 390" role="group" aria-label="Map of Germany, France, Spain, Austria and Italy. Tap a country to add or remove it from the calculator.">
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="rgba(255,255,255,.14)"/></pattern></defs>
+<rect x="40" width="405" height="390" fill="url(#dots)" rx="16"/>
+<!-- context countries (faint, not selectable) -->
+<g class="ctx"><path d="M118 62 L150 40 L168 66 L150 104 L124 112 L104 88 Z"/><path d="M196 18 L238 8 L258 38 L232 66 L202 54 Z"/><path d="M262 92 L330 78 L356 116 L330 150 L276 146 L252 120 Z"/><path d="M286 150 L332 152 L338 178 L292 182 L278 166 Z"/><path d="M252 186 L292 184 L300 206 L262 212 L246 200 Z"/><path d="M66 252 L92 246 L96 312 L72 330 L58 296 Z"/><path d="M356 196 L404 186 L428 220 L398 252 L362 238 Z"/><path d="M178 128 L206 120 L214 142 L188 152 L172 142 Z"/></g>
+<!-- selectable five -->
+<g class="land" data-code="ES" tabindex="0" role="button" aria-pressed="false" aria-label="Spain, 199 euros per year"><path d="M92 248 L196 238 L224 262 L206 318 L150 336 L96 322 L78 282 Z"/><text x="150" y="282" class="mname">Spain</text><text x="150" y="303" class="mprice">€199/yr</text></g>
+<g class="land" data-code="FR" tabindex="0" role="button" aria-pressed="true" aria-label="France, 190 euros per year"><path d="M128 150 L206 128 L244 156 L238 214 L204 240 L118 248 L92 206 L104 168 Z"/><text x="168" y="188" class="mname">France</text><text x="168" y="209" class="mprice">€190/yr</text></g>
+<g class="land" data-code="DE" tabindex="0" role="button" aria-pressed="true" aria-label="Germany, 149 euros per year"><path d="M214 84 L272 70 L292 108 L276 152 L240 158 L212 128 L204 102 Z"/><text x="246" y="114" class="mname">Germany</text><text x="246" y="135" class="mprice">€149/yr</text></g>
+<g class="land" data-code="AT" tabindex="0" role="button" aria-pressed="false" aria-label="Austria, 150 euros per year plus representative quote"><path d="M300 188 L356 182 L372 202 L350 222 L306 218 L292 202 Z"/><text x="331" y="201" class="mname sm">Austria</text><text x="331" y="218" class="mprice sm">€150+quote</text></g>
+<g class="land" data-code="IT" tabindex="0" role="button" aria-pressed="false" aria-label="Italy, from 635 US dollars per year"><path d="M262 224 L306 220 L338 262 L366 330 L344 344 L306 282 L268 252 Z"/><path d="M344 344 L386 330 L396 350 L356 366 Z"/><text x="322" y="286" class="mname sm">Italy</text><text x="322" y="304" class="mprice sm">from $635</text></g>
+</svg>
+<figcaption>Tap a country on the map — it joins the calculator. Gold = in your bill.</figcaption>
+</figure>
 <p id="perorder"></p>
 <h3 style="font-size:16px;margin:14px 0 2px">What blocking a country saves</h3><ul id="saves"></ul>
 <div class="left-note"><p><b>Checked against published prices</b> — EPR EU Rep, ARA, Eldris. Sources linked below.</p><p><b>Not legal advice.</b> A cost estimate to decide which countries to register, and which to block.</p></div>
@@ -47,6 +60,10 @@
 <tbody id="rows"></tbody>
 <tfoot><tr class="total"><td>Total</td><td></td><td></td><td class="num" id="total">—</td></tr></tfoot></table>
 <p class="small total-note" id="totalNote"></p>
+<div class="breakdown" id="breakdown"><div class="bd-head"><span>Where the money goes</span><span id="bdTotal"></span></div>
+<div class="bd-bar" role="img" aria-label="Fee breakdown bar"><i class="bd-reg" id="bdReg"></i><i class="bd-eco" id="bdEco"></i></div>
+<div class="bd-legend"><span><i class="sw reg"></i>Registration + representative <b id="bdRegAmt"></b></span><span><i class="sw eco"></i>Eco-fee estimate <b id="bdEcoAmt"></b></span></div>
+<p class="small bd-note" id="bdNote"></p></div>
 <a class="btn" id="cta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register Germany + France at EPR EU Rep →</a>
 <p class="small cta-note">Next step: you confirm your countries again on the provider's site, then they register you and act as your representative. *Eco-fee estimate. Prices checked 16 Dec 2026; referral fee may apply.</p>
 </div></div>
