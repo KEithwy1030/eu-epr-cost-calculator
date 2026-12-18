@@ -33,6 +33,10 @@ function calculate(){
     rows.appendChild(tr);
   }
   document.getElementById("total").textContent = eur(total) + "/yr";
+  const notes = [];
+  if(picked.includes("IT")) notes.push("Italy adds a $635/yr service fee in USD, not included in the € total above.");
+  if(picked.includes("AT")) notes.push("Austria total excludes the representative fee — quoted separately.");
+  document.getElementById("totalNote").textContent = notes.join(" ");
   const perOrder = picked.length ? total/(tier.orders*picked.length) : 0;
   document.getElementById("perorder").textContent = picked.length
     ? `At this volume that is about €${perOrder.toFixed(2)} of EPR fixed cost per parcel, before the representative quote for Austria and Italy's USD service fee.`
@@ -47,18 +51,21 @@ function calculate(){
   }
   const names = picked.map(c=>COUNTRIES[c].name);
   const label = names.length ? `Register ${names.join(" + ")} at EPR EU Rep \u2192` : "Pick a country above first";
-  const cta = document.getElementById("cta"); if(cta) cta.textContent = label;
-  const sticky = document.getElementById("stickyCta"); if(sticky) sticky.textContent = names.length ? `Register ${names.join(" + ")} \u2192` : "Pick a country above";
+  const cta = document.getElementById("cta");
+  if(cta){ cta.textContent = label;
+    if(names.length){ cta.href = "https://epreurep.com/kaimomedia"; cta.classList.remove("disabled"); cta.removeAttribute("aria-disabled"); }
+    else { cta.removeAttribute("href"); cta.classList.add("disabled"); cta.setAttribute("aria-disabled","true"); } }
+  const sticky = document.getElementById("stickyCta");
+  if(sticky){ document.getElementById("stickyLabel").textContent = names.length ? `Register ${names.join(" + ")} \u2192` : "Pick a country above";
+    document.getElementById("stickyTotal").textContent = names.length ? eur(total) + "/yr" : "—";
+    if(names.length){ sticky.href = "https://epreurep.com/kaimomedia"; sticky.classList.remove("disabled"); sticky.removeAttribute("aria-disabled"); }
+    else { sticky.removeAttribute("href"); sticky.classList.add("disabled"); sticky.setAttribute("aria-disabled","true"); } }
   if(window.gtag) gtag("event","calculate",{countries:picked.join(","),tier:tierVal,total_eur:total});
 }
 document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".countries input,input[name=tier]").forEach(el=>el.addEventListener("change",calculate));
   calculate();
-  const stickyEl=document.getElementById("stickyCta"), mainBtn=document.getElementById("cta");
-  if(stickyEl&&mainBtn&&"IntersectionObserver" in window){
-    let seen=false;
-    new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)seen=true;stickyEl.classList.toggle("show",seen&&!e.isIntersecting&&e.boundingClientRect.top<0);});}).observe(mainBtn);
-  }
+  const stickyEl=document.getElementById("stickyCta"); if(stickyEl) stickyEl.classList.add("show");
   document.querySelectorAll("a[href^='http']").forEach(a=>a.addEventListener("click",()=>{
     if(window.gtag) gtag("event","outbound_click",{link_url:a.href});
   }));
