@@ -11,3 +11,4 @@
 - [EPR authorized representative cost](https://eu-epr-cost-calculator-azure.vercel.app/epr-authorized-representative-cost.html): included in €149 DE / €190 FR / €199 ES all-in; Austria €150 + separate representative quote
 - [Amazon EPR registration number](https://eu-epr-cost-calculator-azure.vercel.app/amazon-epr-registration-number.html): €25/category pay-on-behalf pays eco-fees only in FR/ES/IT; Austria €2.50/category all-in; Germany no shortcut
 - [EPR eco-fees](https://eu-epr-cost-calculator-azure.vercel.app/epr-eco-fees.html): €50–€150/yr per country for small sellers, on top of registration
+- [PPWR EPR timeline](https://eu-epr-cost-calculator-azure.vercel.app/ppwr-epr-timeline.html): PPWR applies since 12 Aug 2026; per-country EPR registration now, digital EPR marks Feb 2027, harmonised labels from Aug 2028; ViDA is VAT and does not change EPR registration
