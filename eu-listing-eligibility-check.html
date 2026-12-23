@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU Listing Eligibility Check — Can You Sell There, or Will the Marketplace Stop You?</title><meta name="description" content="Tap country, category and seller type: get your EPR deadline, whether Amazon pay-on-behalf covers you, service vs DIY cost, and whether the 26 Dec 2026 representative relief applies to you.">
+<link rel="canonical" href="https://eu-epr-cost-calculator-azure.vercel.app/eu-listing-eligibility-check.html">
+<meta property="og:title" content="EU Listing Eligibility Check — Can You Sell There?"><meta property="og:description" content="Country × category × seller type → deadline, platform pay-on-behalf, service vs DIY cost, and the 2026 representative relief. Non-EU direct sellers are not exempt.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eu-epr-cost-calculator-azure.vercel.app/eu-listing-eligibility-check.html">
+<meta property="og:image" content="https://eu-epr-cost-calculator-azure.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EU Listing Eligibility Check","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXCP03Q24L"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EXCP03Q24L');</script>
+<style>
+.check-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start}
+@media(max-width:860px){.check-grid{grid-template-columns:1fr;gap:18px}.hero{padding-top:16px;padding-bottom:22px}.hero .lede{font-size:14.5px;margin:.4em 0}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips label{position:relative;padding:10px 12px;border:2px solid rgba(255,255,255,.22);border-radius:11px;cursor:pointer;font-size:14.5px;font-weight:700;color:#e8f2f4;line-height:1.3}
+.chips label span{display:block;font-size:12px;color:#b9d2d9;font-weight:600;margin-top:2px}
+.chips label:hover{border-color:#7fd1cf}
+.chips label:has(input:checked){border-color:var(--signal);background:rgba(255,183,3,.14);color:#fff}
+.chips label:has(input:checked) span{color:#ffd25e}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips.wide{grid-template-columns:1fr}
+@media(min-width:861px){.chips.wide{grid-template-columns:1fr 1fr}}
+.hero fieldset{margin-top:14px}
+.hero legend{color:#fff;font-size:15px}
+.hero legend .step{background:var(--teal)}
+.verdict{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 24px 50px rgba(3,25,32,.45);border-top:6px solid var(--signal)}
+.verdict .vtag{display:inline-block;background:var(--deep);color:#ffd25e;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.verdict h2{margin:.45em 0 .3em;font-size:clamp(21px,2.6vw,27px)}
+.verdict .vsub{color:var(--muted);margin:0 0 6px;font-size:15px}
+.vrows{margin:12px 0 0;border-top:1px solid var(--line)}
+.vrow{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #e7eef0;font-size:14.5px}
+.vrow b{color:var(--deep);font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.vrow p{margin:0}
+@media(max-width:560px){.vrow{grid-template-columns:1fr;gap:3px}.verdict{padding:17px}.chips label{padding:9px 10px;font-size:13.5px}}
+.goldbar{background:linear-gradient(90deg,#ffb703,#ffd25e);color:#3a2a00;border-radius:11px;padding:11px 14px;font-weight:800;font-size:14.5px;margin:12px 0 0}
+.sharebtn{display:block;width:100%;text-align:center;background:transparent;border:2px solid var(--line);color:var(--teal-d);padding:11px;border-radius:11px;font-weight:800;font-size:14.5px;margin-top:10px;cursor:pointer;font-family:inherit}
+.sharebtn:hover{border-color:var(--teal)}
+.relief{background:rgba(255,183,3,.13);border:1px solid rgba(255,183,3,.45);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:14.5px;color:#e8f2f4}
+.relief b{color:#ffd25e}.relief a{color:#ffd25e}
+.sticky-verdict{display:none}
+@media(max-width:860px){
+ .sticky-verdict{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:14px;right:14px;bottom:12px;z-index:50;background:var(--teal);color:#fff;padding:13px 16px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(3,25,32,.4);font-size:14.5px}
+ .sticky-verdict .sv-price{font-size:18px;white-space:nowrap}
+ body{padding-bottom:76px}
+}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/favicon-32.png" alt="" width="30" height="30">EU EPR Cost Calculator</a>
+<nav class="main"><a href="/">Calculator</a><a href="/eu-listing-eligibility-check.html">Eligibility check</a><a href="/germany-epr.html">Germany</a><a href="/france-epr.html">France</a><a href="/austria-epr.html">Austria</a><a href="/spain-epr.html">Spain</a><a href="/italy-epr.html">Italy</a><a href="/which-eu-countries-first.html">Which countries first?</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<p class="deadline-row"><span class="deadline"><i></i>PPWR applies since 12 Aug 2026 · Representative relief from 26 Dec 2026 — EU sellers only</span></p>
+<h1>Can you list in the EU — or will the marketplace stop you?</h1>
+<p class="lede">Tap three things. You get the deadline, whether the platform pays for you, the service-vs-DIY bill, and whether the new representative relief covers you. Example below: Germany, packaged goods, seller outside the EU.</p>
+<p class="lede" style="font-size:.85em;opacity:.75">Last updated 23 December 2026 — relief checked against the European Commission notice published today.</p>
+<div class="check-grid">
+<div>
+<fieldset><legend><span class="step">1</span>Where is the buyer?</legend><div class="chips" id="chips-country">
+<label><input type="radio" name="country" value="DE" checked>Germany<span>LUCID number · €149/yr service</span></label>
+<label><input type="radio" name="country" value="FR">France<span>ADEME UIN · €190/yr service</span></label>
+<label><input type="radio" name="country" value="ES">Spain<span>MITECO number · €199/yr service</span></label>
+<label><input type="radio" name="country" value="AT">Austria<span>EDM · €150 + representative</span></label>
+<label><input type="radio" name="country" value="IT">Italy<span>CONAI · from $635/yr service</span></label>
+</div></fieldset>
+<fieldset><legend><span class="step">2</span>What are you selling?</legend><div class="chips" id="chips-category">
+<label><input type="radio" name="category" value="packaging" checked>Packaged goods<span>Packaging EPR only</span></label>
+<label><input type="radio" name="category" value="batteries">Batteries<span>Or a product with a battery inside</span></label>
+<label><input type="radio" name="category" value="electricals">Electricals<span>WEEE category on top</span></label>
+<label><input type="radio" name="category" value="textiles">Textiles / other<span>Textiles, footwear, other EPR streams</span></label>
+</div></fieldset>
+<fieldset><legend><span class="step">3</span>Who are you?</legend><div class="chips wide" id="chips-entity">
+<label><input type="radio" name="entity" value="non-eu" checked>Outside the EU, shipping direct<span>e.g. China direct mail / dropshipping to consumers</span></label>
+<label><input type="radio" name="entity" value="eu-small">EU company, under 1 tonne<span>Packaging into this country per year</span></label>
+<label><input type="radio" name="entity" value="eu-large">EU company, 1 tonne or more<span>Packaging into this country per year</span></label>
+<label><input type="radio" name="entity" value="local">Established in this country<span>Your company is based where the buyer is</span></label>
+<label><input type="radio" name="entity" value="importer">Sell via an EU importer<span>B2B — importer/distributor resells there</span></label>
+</div></fieldset>
+<div class="relief"><b>New law, 23 Dec 2026:</b> Regulation (EU) 2026/2859 was published in the Official Journal today and takes effect <b>26 December 2026</b>. It suspends the packaging authorised-representative duty until 1 Jan 2032 for <b>EU-established</b> producers placing under 1 tonne of packaging a year in another member state. Registration and eco-fees stay. <b>Direct sellers from outside the EU — including China direct mail — are not in the exemption.</b> <a href="https://environment.ec.europa.eu/news/suspension-authorised-representative-requirement-under-packaging-rules-published-official-journal-2026-12-22_en">European Commission notice</a></div>
+</div>
+<div class="verdict" id="verdict" aria-live="polite">
+<span class="vtag" id="vTag">Verdict</span>
+<h2 id="vTitle">—</h2>
+<p class="vsub" id="vSub">—</p>
+<p class="goldbar" id="vDeadline">—</p>
+<div class="vrows">
+<div class="vrow"><b>Representative</b><p id="vRep">—</p></div>
+<div class="vrow"><b>Platform pays?</b><p id="vPlatform">—</p></div>
+<div class="vrow"><b>Service bill</b><p id="vService">—</p></div>
+<div class="vrow"><b>DIY bill</b><p id="vDiy">—</p></div>
+<div class="vrow"><b>2026 relief</b><p id="vRelief">—</p></div>
+</div>
+<a class="btn" id="vCta" href="https://epreurep.com/kaimomedia" rel="sponsored noopener">Register with EPR EU Rep →</a>
+<p class="small cta-note">You confirm countries on the provider's site. Prices exclude VAT. Referral fee may apply — you pay the provider's published price either way.</p>
+<button class="sharebtn" id="shareBtn" type="button">Copy link to this result</button>
+</div>
+</div>
+</section>
+
+<h2>How to read your result</h2>
+<div class="grid2">
+<div class="card"><h3>The deadline is not coming — it passed</h3><p>The Packaging and Packaging Waste Regulation (PPWR, Regulation (EU) 2025/40) has applied since <strong>12 August 2026</strong>. Under Article 45(4) online platforms must collect your EPR registration number for the buyer's country before letting you list there. So the working deadline is simple: <strong>number first, listing second</strong> — in every country you ship to, not one EU-wide number. Annual packaging reporting follows (1 June for the previous year, Article 44(7)).</p></div>
+<div class="card"><h3>“The platform deducts it” is mostly a myth</h3><p>Amazon's pay-on-behalf pays <strong>eco-fees only</strong> in France and Spain (€25 per category per year, plus the eco-fees) and only after you hold your own number. Germany has no pay-on-behalf at all. Austria is the one exception: Amazon's €2.50-per-category service covers registration, representative and reporting. Italy's pay-on-behalf does not create a CONAI registration for you. Source: <a href="https://globalselling.amazon.com/news/news-notices-260713?gsCnSessionId=000-3144279-7868682">Amazon Global Selling PPWR notice</a>.</p></div>
+<div class="card"><h3>Who the 26 December relief actually helps</h3><p>Only an <strong>EU-established</strong> producer placing <strong>under 1 tonne</strong> of packaging (including the packaging of packaged products) per calendar year in another member state. Member states may also exempt micro-enterprises above that line — that is a national choice, not automatic. The relief covers <strong>packaging only</strong> and only the representative: registration, reporting and eco-fees remain, and an authority can still order a representative if you breach EPR duties or split activities to stay under the line. Sources: <a href="https://environment.ec.europa.eu/news/suspension-authorised-representative-requirement-under-packaging-rules-published-official-journal-2026-12-22_en">European Commission, 23 Dec 2026</a>; <a href="https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261210IPR49334/20261210IPR49334_en.pdf">European Parliament, 15 Dec 2026</a>.</p></div>
+<div class="card"><h3>Check national law before dropping a representative</h3><p>Regulation (EU) 2026/2859 suspends the PPWR Article 45(3) duty. Some countries — France and Austria among them — also have their own representative rules for foreign distance sellers, and how the two fit together is not yet clarified in the articles. If you already pay a representative in such a country, get the authority's or scheme's position in writing before ending the mandate. Keeping one voluntarily is allowed.</p></div>
+</div>
+
+<h2>The five-country bill, plain numbers</h2>
+<table><thead><tr><th>Country</th><th>Register where</th><th class="num">Published service</th><th>Platform shortcut</th></tr></thead><tbody>
+<tr><td><a href="/germany-epr.html">Germany</a></td><td>LUCID (ZSVR)</td><td class="num">€149/yr all-in</td><td>None — no number, no listing</td></tr>
+<tr><td><a href="/france-epr.html">France</a></td><td>SYDEREP / ADEME (UIN)</td><td class="num">€190/yr all-in</td><td>€25/category eco-fees only</td></tr>
+<tr><td><a href="/spain-epr.html">Spain</a></td><td>Registro de Productores (MITECO)</td><td class="num">€199/yr all-in</td><td>€25/category eco-fees only</td></tr>
+<tr><td><a href="/austria-epr.html">Austria</a></td><td>EDM register</td><td class="num">ARA €150/yr + representative €345–€690/yr</td><td>Amazon €2.50/category all-in</td></tr>
+<tr><td><a href="/italy-epr.html">Italy</a></td><td>CONAI consortium</td><td class="num">from $635/yr</td><td>Pay-on-behalf does not register you</td></tr>
+</tbody></table>
+<p class="small">Service prices exclude VAT; scheme eco-fees come on top (small sellers typically €50–€150 per country per year — see <a href="/epr-eco-fees.html">eco-fees explained</a>). To hand over the paperwork: <a href="https://epreurep.com/kaimomedia" rel="sponsored noopener">EPR EU Rep</a>. Run a multi-country total in the <a href="/">calculator</a>, or see <a href="/which-eu-countries-first.html">which countries to register first</a>.</p>
+
+<h2>Questions sellers ask</h2>
+<h3>I ship from China, under 1 tonne. Am I exempt now?</h3>
+<p>No. The suspension in Regulation (EU) 2026/2859 is for producers established in the EU. A direct seller established outside the EU still registers in each destination country and appoints a representative where that country requires one — Germany, France, Spain and Austria do for foreign distance sellers; Italy is normally handled through a service provider. The 1-tonne line does not apply to you.</p>
+<h3>Does Amazon automatically deduct EPR and register me?</h3>
+<p>Only in Austria (€2.50 per category, all-in, if you enrol). In France and Spain Amazon can pay eco-fees for €25 per category per year once you have your own number — it does not register you. In Germany there is no such service: no LUCID number means hidden listings.</p>
+<h3>My product has a battery. Does the relief cover it?</h3>
+<p>No. The adopted suspension covers packaging and packaging waste only. Batteries, electricals and textiles each have their own EPR registration per country, on top of packaging. We do not show a service price for those categories here because we have not verified a published figure — get it quoted per category before you list.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="small">
+<li>Representative relief, scope and start date: <a href="https://environment.ec.europa.eu/news/suspension-authorised-representative-requirement-under-packaging-rules-published-official-journal-2026-12-22_en">European Commission (DG Environment), 23 Dec 2026</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202602859">Regulation (EU) 2026/2859, Official Journal</a>; <a href="https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261210IPR49334/20261210IPR49334_en.pdf">European Parliament press release, 15 Dec 2026</a>; <a href="https://irish-presidency.consilium.europa.eu/en/news/irish-presidency-welcomes-deal-to-cut-red-tape-for-small-packaging-producers/">Council of the EU, provisional agreement</a></li>
+<li>Platform pay-on-behalf scope and Austria €2.50 service: <a href="https://globalselling.amazon.com/news/news-notices-260713?gsCnSessionId=000-3144279-7868682">Amazon Global Selling PPWR notice</a></li>
+<li>Published service prices DE/FR/ES: <a href="https://www.epreurep.com/pricing/">EPR EU Rep pricing</a>; Italy: <a href="https://epr.eldris.ai/epr-registration/">Eldris</a>; Austria ARA €150 flat fee: <a href="https://complymarket.com/en/blogs/austria-packaging-epr-fees">ComplyMarket Austria fees</a></li>
+<li>Country registers and representative duties: <a href="/germany-epr.html">Germany</a>, <a href="/france-epr.html">France</a>, <a href="/spain-epr.html">Spain</a>, <a href="/austria-epr.html">Austria</a>, <a href="/italy-epr.html">Italy</a> guides on this site, checked 2026-12-16 to 2026-12-23. Not legal advice.</li>
+</ul>
+<a class="sticky-verdict" href="#verdict"><span id="svText">Germany: register first</span><span class="sv-price" id="svPrice">€149/yr</span></a>
+</main><footer><div class="wrap">
+<p><strong>EU EPR Cost Calculator.</strong> Not affiliated with the EU, Amazon, Etsy or eBay.</p>
+<p><strong>Disclosure:</strong> links may earn us a referral fee. You pay the provider's published price either way.</p>
+<p>Seller fee calculators:</p><div class="links"><a href="https://etsy-fee-calculator-six.vercel.app/">Etsy Fee Calculator</a><a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a><a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a><a href="https://ebay-fee-calculator-xi.vercel.app/">eBay Fee Calculator</a><a href="https://tiktok-shop-fee-calculator.pages.dev/">TikTok Shop Fee Calculator</a></div>
+<p><a href="/privacy.html">Privacy</a> · Contact: hugo@kaimomedia.com</p>
+</div></footer>
+<script>
+/*__EPR_CHECK_LOGIC_START__*/
+var EPR_COUNTRIES={
+ DE:{name:"Germany",register:"LUCID (ZSVR)",number:"LUCID number",service:"€149/yr",serviceBill:"€149/yr all-in (registration help + representative + reporting), excl. VAT, plus scheme eco-fees.",diyRegister:"Register in LUCID yourself — that step is legally yours, a representative cannot do it for you — then licence packaging with a dual system and pay eco-fees (small sellers typically €50–€150/yr).",platform:"No. Germany has no Amazon pay-on-behalf: no LUCID number, listings are hidden. Nothing is deducted for you.",repNote:"Germany requires a representative for foreign distance sellers.",nationalCheck:false},
+ FR:{name:"France",register:"SYDEREP / ADEME",number:"ADEME UIN",service:"€190/yr",serviceBill:"€190/yr all-in (UIN + representative + reporting), excl. VAT, plus scheme eco-fees.",diyRegister:"Join a French eco-organisation, get your UIN via SYDEREP and pay eco-fees by material and weight (small sellers typically €50–€150/yr).",platform:"Partly. Amazon pay-on-behalf (€25/category/yr + eco-fees) pays eco-fees only, and only once you hold your own UIN. It does not register you.",repNote:"France requires a representative for sellers not established in France.",nationalCheck:true},
+ ES:{name:"Spain",register:"Registro de Productores (MITECO)",number:"MITECO registration number",service:"€199/yr",serviceBill:"€199/yr all-in (registration + representative + reporting), excl. VAT, plus scheme eco-fees.",diyRegister:"Register in the Registro de Productores, join a scheme (SCRAP), declare packaging by material and pay eco-fees (small sellers typically €50–€150/yr).",platform:"Partly. Amazon pay-on-behalf (€25/category/yr + eco-fees) pays eco-fees only, and only once you hold your own number. It does not register you.",repNote:"Spain requires a representative for foreign distance sellers.",nationalCheck:false},
+ AT:{name:"Austria",register:"EDM register",number:"EDM registration",service:"€495–€840/yr",serviceBill:"ARA flat fee €150/yr + representative €345–€690/yr = €495–€840/yr, excl. VAT. Or Amazon's €2.50/category all-in service if you sell there.",diyRegister:"Foreign distance sellers cannot self-register in Austria: you appoint a local representative with a notarised authorisation, register in EDM through them, and pay the ARA €150/yr small-volume flat fee (excl. VAT) from the first parcel.",platform:"Yes, if you enrol: Amazon Austria is the one full service — €2.50/category covers registration, representative and reporting (packaging, batteries, WEEE). Outside Amazon, nothing is deducted for you.",repNote:"Austria requires a local representative with notarised authorisation from the first parcel — no de-minimis for foreign distance sellers.",nationalCheck:true},
+ IT:{name:"Italy",register:"CONAI consortium",number:"CONAI registration",service:"from $635/yr",serviceBill:"Published services from $635/yr (USD), excl. VAT, plus CONAI material-based contributions.",diyRegister:"Join CONAI and declare packaging by material; contributions are weight-and-material based. No verified DIY total is shown here — the published service floor is from $635/yr.",platform:"No registration shortcut: pay-on-behalf pays eco-fees only and does not create your CONAI registration.",repNote:"Italy is normally handled through a service provider; we found no mandatory national representative rule for foreign sellers — confirm with CONAI or your provider.",nationalCheck:false}
+};
+var EPR_CATEGORIES={
+ packaging:{name:"packaged goods",extra:""},
+ batteries:{name:"batteries",extra:" Batteries are a separate EPR category: you need a battery registration in this country on top of packaging, and the packaging relief does not cover it. No verified published service price for batteries is shown here — get it quoted per category."},
+ electricals:{name:"electricals",extra:" Electricals (WEEE) are a separate EPR category: you need a WEEE registration in this country on top of packaging, and the packaging relief does not cover it. No verified published service price for WEEE is shown here — get it quoted per category."},
+ textiles:{name:"textiles / other EPR streams",extra:" Textiles and other EPR streams are separate categories: you need that category's registration in this country on top of packaging, and the packaging relief does not cover it. No verified published service price for this category is shown here — get it quoted per category."}
+};
+function eprVerdict(country,category,entity){
+ var c=EPR_COUNTRIES[country],cat=EPR_CATEGORIES[category];
+ var v={tag:"",title:"",sub:"",deadline:"",rep:"",platform:c.platform,service:c.serviceBill+cat.extra,diy:"",relief:"",cta:"Register "+c.name+" with EPR EU Rep →",sticky:c.name+": register first",price:c.service};
+ var deadlineBase="Deadline: already in force — PPWR applies since 12 Aug 2026. Get your "+c.number+" before listing to "+c.name+" buyers; platforms must collect it first (Art. 45(4)).";
+ if(entity==="importer"){
+  v.tag="Importer is producer";
+  v.title="You can sell to your importer — they register in "+c.name;
+  v.sub="For B2B sales the company that first supplies the goods in "+c.name+" is normally the producer there, so the "+c.register+" registration and eco-fees are normally theirs, not yours.";
+  v.deadline="Deadline: before the goods are first supplied in "+c.name+" — get written confirmation of who holds the "+c.number+".";
+  v.rep="Normally none for you on these sales. If you also sell direct to consumers in "+c.name+", that channel is judged separately — run this check again as a direct seller.";
+  v.diy="No registration bill for you on importer sales. Your cost is contractual: agree in writing who registers, who reports, and who pays eco-fees — if nobody does, the duty can fall back on the supply chain.";
+  v.service="No service needed for importer sales. If you later sell direct, published "+c.name+" service is "+c.serviceBill;
+  v.relief="Not relevant to importer sales. The 26 Dec 2026 relief only suspends the representative duty for EU-established producers under 1 tonne of packaging per country per year.";
+  v.cta="Selling direct too? Register "+c.name+" →";
+  v.sticky=c.name+": importer registers";v.price="€0 for you";
+  return v;
+ }
+ if(entity==="local"){
+  v.tag="Local seller";
+  v.title="Listable in "+c.name+" once you hold your "+c.number;
+  v.sub="You are established in "+c.name+", so no authorised representative is needed there — but registration in "+c.register+", reporting and eco-fees are still yours.";
+  v.deadline=deadlineBase;
+  v.rep="No — a representative is for sellers not established in the destination country. You register and report yourself (or via a service).";
+  v.service="Published "+c.name+" service is "+c.serviceBill+" As a local seller you do not need the representative part — ask what registration-and-reporting alone costs, or DIY below."+cat.extra;
+  v.diy=c.diyRegister+" No representative fee on top.";
+  v.relief="Not needed: the 26 Dec 2026 relief suspends a representative duty you do not have. It does not remove registration or eco-fees for anyone.";
+  return v;
+ }
+ if(entity==="eu-small"){
+  v.tag="Relief applies — check national law";
+  v.title="Listable in "+c.name+" once registered; no PPWR representative from 26 Dec 2026";
+  v.sub="As an EU-established producer under 1 tonne of packaging a year into "+c.name+", Regulation (EU) 2026/2859 suspends your PPWR representative duty there until 1 Jan 2032. Registration in "+c.register+" and eco-fees stay.";
+  v.deadline=deadlineBase+" Representative relief itself starts 26 Dec 2026 (published in the Official Journal 23 Dec 2026).";
+  v.rep="No PPWR representative needed in "+c.name+" from 26 Dec 2026 while you stay under 1 tonne there per calendar year."+(c.nationalCheck?" But "+c.name+" also has its own representative rule for foreign distance sellers, and how it fits the suspension is not yet clarified — get the scheme's position in writing before ending an existing mandate.":" An authority can still order one if you breach EPR duties or split activities to stay under the line.");
+  v.diy=c.diyRegister+" With no representative to pay, DIY is now the cheap route in "+c.name+" — that is the point of the relief.";
+  v.relief="Yes — this is exactly who it covers: EU-established, under 1 tonne of packaging per country per year, packaging only, until 1 Jan 2032."+(category!=="packaging"?" Your "+cat.name+" category is not covered and still needs its own registration.":"");
+  v.cta="Prefer it handled? Register "+c.name+" →";
+  v.sticky=c.name+": relief, still register";
+  return v;
+ }
+ if(entity==="eu-large"){
+  v.tag="Register + representative";
+  v.title="Not listable in "+c.name+" until you register and appoint a representative";
+  v.sub="At 1 tonne or more of packaging a year into "+c.name+", the representative duty applies in full: register in "+c.register+", appoint a "+c.name+" representative, report and pay eco-fees.";
+  v.deadline=deadlineBase;
+  v.rep="Yes — appoint an authorised representative in "+c.name+" by written mandate. "+c.repNote;
+  v.diy=c.diyRegister+" Then appoint and pay a representative separately; no verified standalone representative price for "+c.name+" is shown here"+(country==="AT"?" beyond the €345–€690/yr range above.":", which is why the all-in bundle is the comparison that matters.");
+  v.relief="No — the 26 Dec 2026 suspension stops at under 1 tonne per country per year. Member states may exempt micro-enterprises above that line, but that is a national choice: check "+c.name+"'s position, do not assume it.";
+  return v;
+ }
+ /* non-eu direct */
+ v.tag="Not exempt";
+ v.title="Not listable in "+c.name+" until you hold your "+c.number;
+ v.sub="Selling direct to "+c.name+" consumers from outside the EU makes you the producer there: register in "+c.register+", report packaging and pay eco-fees"+(country==="IT"?", normally through a service provider.":", and appoint a representative in "+c.name+".");
+ v.deadline=deadlineBase;
+ v.rep=(country==="IT"?"Handled via service provider in practice. ":"Yes — appoint one in "+c.name+". ")+c.repNote;
+ v.diy=c.diyRegister+(country==="AT"?" The representative (€345–€690/yr) is on top of the €150 ARA fee.":country==="IT"?"":" Then appoint and pay a representative separately; no verified standalone price is shown here, so compare against the all-in bundle.");
+ v.relief="No. Regulation (EU) 2026/2859 covers EU-established producers only — direct-mail sellers from China (or anywhere outside the EU) are not in the exemption, at any tonnage. Registration, representative where required, and eco-fees all stay.";
+ return v;
+}
+/*__EPR_CHECK_LOGIC_END__*/
+(function(){
+ function pick(name){var el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:null;}
+ function set(name,val){var el=document.querySelector('input[name="'+name+'"][value="'+val+'"]');if(el)el.checked=true;}
+ var q=new URLSearchParams(location.search);
+ ["country","category","entity"].forEach(function(k){if(q.get(k))set(k,q.get(k));});
+ function render(){
+  var country=pick("country"),category=pick("category"),entity=pick("entity");
+  var v=eprVerdict(country,category,entity);
+  document.getElementById("vTag").textContent=v.tag;
+  document.getElementById("vTitle").textContent=v.title;
+  document.getElementById("vSub").textContent=v.sub;
+  document.getElementById("vDeadline").textContent=v.deadline;
+  document.getElementById("vRep").textContent=v.rep;
+  document.getElementById("vPlatform").textContent=v.platform;
+  document.getElementById("vService").textContent=v.service;
+  document.getElementById("vDiy").textContent=v.diy;
+  document.getElementById("vRelief").textContent=v.relief;
+  document.getElementById("vCta").textContent=v.cta;
+  document.getElementById("svText").textContent=v.sticky;
+  document.getElementById("svPrice").textContent=v.price;
+  var url=location.pathname+"?country="+country+"&category="+category+"&entity="+entity;
+  history.replaceState(null,"",url);
+ }
+ document.querySelectorAll('input[type="radio"]').forEach(function(el){el.addEventListener("change",render);});
+ document.getElementById("shareBtn").addEventListener("click",function(){
+  var btn=this,link=location.origin+location.pathname+location.search;
+  function done(){btn.textContent="Link copied — it opens on this result";setTimeout(function(){btn.textContent="Copy link to this result";},2600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){btn.textContent=link;});}
+  else{btn.textContent=link;}
+ });
+ render();
+})();
+</script>
+</body></html>

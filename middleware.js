@@ -29,5 +29,5 @@ export default function middleware(request, event) {
 }
 
 export const config = {
-  matcher: ['/', '/index.html', '/germany-epr.html', '/france-epr.html', '/austria-epr.html', '/spain-epr.html', '/italy-epr.html', '/which-eu-countries-first.html', '/epr-authorized-representative-cost.html', '/amazon-epr-registration-number.html', '/epr-eco-fees.html', '/privacy.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/', '/index.html', '/germany-epr.html', '/france-epr.html', '/austria-epr.html', '/spain-epr.html', '/italy-epr.html', '/which-eu-countries-first.html', '/epr-authorized-representative-cost.html', '/amazon-epr-registration-number.html', '/epr-eco-fees.html', '/eu-listing-eligibility-check.html', '/privacy.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
 };
