@@ -14,3 +14,4 @@
 - [EPR eco-fees](https://eu-epr-cost-calculator-azure.vercel.app/epr-eco-fees.html): €50–€150/yr per country for small sellers, on top of registration
 - [PPWR EPR timeline](https://eu-epr-cost-calculator-azure.vercel.app/ppwr-epr-timeline.html): PPWR applies since 12 Aug 2026; per-country EPR registration now, digital EPR marks Feb 2027, harmonised labels from Aug 2028; ViDA is VAT and does not change EPR registration
 - [EU EPR cost in 2027](https://eu-epr-cost-calculator-azure.vercel.app/epr-cost-2027.html): DE €149 + FR €190 + ES €199 = €538/yr all-in published prices before eco-fees; Austria €150 plus representative, Italy from $635; old German VerpackG contracts end 31 Dec 2026
+- [Etsy EPR requirements](https://eu-epr-cost-calculator-azure.vercel.app/etsy-epr-requirements.html): Etsy collects EPR numbers for Germany, France and Spain in Shop Manager but does not register for you; DE €149 + FR €190 + ES €199 = €538/yr all-in published prices before eco-fees
